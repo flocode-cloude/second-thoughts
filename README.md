@@ -315,10 +315,6 @@ the real web view. If you publish your own copy, put in the address of your repo
 .venv/bin/python -m website.build https://github.com/flocode-cloude/second-thoughts
 ```
 
-## Thanks
-
-To [jabirbuilds](https://www.instagram.com/reel/Dhbmp9bhH1Q/) for the idea.
-
 ## License
 
 [MIT](LICENSE). The fonts Host Grotesk and Sometype Mono are under the SIL Open Font License, see
