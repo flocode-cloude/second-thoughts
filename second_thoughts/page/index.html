@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Second Thoughts.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -16 96 96'%3E%3Cpath d='M30 6a26 26 0 100 52 26 26 0 000-52zm0 11a15 15 0 110 30 15 15 0 010-30z'/%3E%3Ccircle cx='66' cy='32' r='31' fill='%23fff'/%3E%3Ccircle cx='66' cy='32' r='26'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Host Grotesk";src:url(/font.woff2) format("woff2");font-weight:300 800}
+:root{--ink:#000;--grey:#6b6b6b;--panel:#f3f3f3;--line:#dcdcdc;--solid:#000;--soft:#e6e6e6;--white:#fff;--out:cubic-bezier(.23,1,.32,1);--gut:clamp(1.25rem,4.4vw,4rem)}
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#000;font:400 1.0625rem/1.45 "Host Grotesk",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}p{text-wrap:pretty}.big,.opt p,.head p{text-wrap:balance}
+h1,h2,h3,b{font-weight:600}
+h1{font-size:clamp(2.7rem,5.4vw,5rem);line-height:1;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:clamp(1.6rem,2.3vw,2.1rem);line-height:1.08;letter-spacing:-.03em}
+small{font-size:1rem;color:var(--grey)}.warn{color:#000;font-weight:600}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:3px solid #000;outline-offset:3px;border-radius:8px}
+.app{max-width:92rem;margin-inline:auto;padding:1.9rem var(--gut) 5rem}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem 2rem}
+.mark{width:3rem;display:block}.brand{display:flex;align-items:center;gap:.8rem}.brand b{font-size:1.35rem;letter-spacing:-.03em}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(.95rem,2.2vw,2rem);font-weight:600}
+nav button{color:var(--grey);padding:.6rem 0;white-space:nowrap}
+nav button[aria-current]{color:#000}
+nav i{font-style:normal;display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;border-radius:99px;background:#000;color:#fff;font-size:.95rem;margin-left:.35rem}
+.head{display:grid;gap:1.25rem;margin:clamp(2.75rem,6vw,5rem) 0 clamp(3rem,5.5vw,4.75rem)}
+.head p{font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.28;letter-spacing:-.015em;font-weight:600;color:var(--grey);max-width:24em}
+.head p b{color:#000}
+.two{display:grid;gap:3.5rem}.two>*{min-width:0}
+@media(min-width:60rem){.head{grid-template-columns:1.25fr 1fr;column-gap:4rem;align-items:end}.two{grid-template-columns:1.25fr 1fr;column-gap:4rem;align-items:start}}
+.ico{width:3rem;height:3rem;border-radius:14px;display:grid;place-items:center;background:var(--c);flex:none}
+.ico svg{width:60%;height:60%;fill:none;stroke:var(--s,#000);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.panel{position:relative;background:var(--panel);border-radius:34px;padding:4.4rem clamp(1.1rem,2.4vw,2rem) clamp(1.1rem,2.4vw,2rem)}
+.panel>.ico{position:absolute;top:-1.5rem;left:clamp(1.1rem,2.4vw,2rem);width:4.6rem;height:4.6rem;border-radius:21px}
+.panel>small{display:block;margin-top:.4rem}
+.opts{display:grid;gap:.8rem;margin-top:1.6rem}
+@media(min-width:40rem){.opts{grid-template-columns:1fr 1fr}}
+.opt{background:#fff;border-radius:22px;padding:1.3rem;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+.opt p{font-size:1.45rem;font-weight:600;line-height:1.15;letter-spacing:-.022em;margin-bottom:1rem}
+.tag{display:inline-flex;align-items:center;gap:.5rem;color:var(--grey)}
+.dot{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);flex:none}
+.btn{border-radius:99px;padding:.75rem 1.35rem;font-weight:600;background:#fff;transition:transform 160ms var(--out)}
+.btn:active{transform:scale(.98)}
+.btn.k{background:#000;color:#fff}.opt .btn{margin-top:auto;background:var(--panel)}.opt .btn.k{background:#000}
+.more{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.more form{display:flex;flex:1 1 min(17rem,100%);min-width:0;gap:.6rem}
+input{flex:1;min-width:0;border:0;border-radius:99px;background:#fff;padding:.75rem 1.25rem}
+input::placeholder{color:var(--grey);opacity:1}
+.list{display:grid}
+.row{display:flex;gap:1rem;align-items:center;width:100%;padding:.85rem 0;border-top:1px solid var(--line)}
+.list>.row:first-child{border:0;padding-top:0}
+.row>span:nth-child(2){flex:1;min-width:0}.row b,.row small{display:block}
+.row b{font-size:1.2rem;letter-spacing:-.016em;line-height:1.25}
+.row>small{white-space:nowrap}
+.sub{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1.5rem}
+.sub button{font-weight:600;color:var(--grey);white-space:nowrap}
+.act{margin-top:clamp(4rem,7vw,6.5rem)}
+.dev{display:grid;grid-template-columns:9.5rem minmax(0,1fr) auto;gap:.5rem 1.5rem;align-items:end;padding:1.4rem 0;border-top:1px solid var(--line)}
+.dev b{font-size:1.45rem;letter-spacing:-.022em;display:block;line-height:1.15}
+.bars{display:grid;grid-template-columns:repeat(24,1fr);gap:clamp(2px,.45vw,6px);height:5.4rem}
+.bars span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.bars i{width:100%;border-radius:6px;background:#000;min-height:4px}.bars i.z{background:#e4e4e4}
+.bars u{width:9px;height:9px;border-radius:50%;background:none}.bars u.r{background:#000}
+.n{font-size:2.3rem;font-weight:600;letter-spacing:-.04em;line-height:1;text-align:right;min-width:3.4rem}
+.key{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;color:var(--grey)}
+.hours{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 3.4rem;gap:1.5rem}.hours div{grid-column:2;display:flex;justify-content:space-between}
+@media(max-width:40rem){.dev{grid-template-columns:1fr auto}.bars{grid-column:1/-1;grid-row:2;height:4.4rem}.hours{display:block}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+.chips button{border-radius:99px;padding:.6rem 1.15rem;background:var(--panel);font-weight:600}
+.chips [aria-pressed=true]{background:#000;color:#fff}
+.day{color:var(--grey);padding:1.6rem 0 .6rem}.day:first-child{padding-top:0}
+.pickrow{padding:.8rem;margin-inline:-.8rem;width:calc(100% + 1.6rem);border-radius:20px;border:0}
+.pickrow[aria-pressed=true]{background:var(--panel)}
+.big{font-size:clamp(1.6rem,2.5vw,2.25rem);font-weight:600;line-height:1.08;letter-spacing:-.032em;margin-top:.5rem}
+.way{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:.5rem}
+.way li{background:#fff;border-radius:20px;padding:1rem 1.2rem;display:flex;justify-content:space-between;gap:1rem}
+@media(min-width:60rem){.stick{position:sticky;top:3rem}}
+.find{background:var(--panel);width:100%;max-width:26rem;margin-bottom:3.75rem;padding:1rem 1.5rem;display:block}
+.cards{display:grid;gap:3rem 1.25rem}
+@media(min-width:40rem){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:72rem){.cards{grid-template-columns:repeat(4,1fr)}.cards .panel:nth-child(even){top:2.5rem}}
+.cards .panel{border-radius:30px;padding-inline:1.4rem;padding-bottom:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.cards .panel>.ico{left:1.4rem}
+.cards p{color:#4d4d4d;margin-bottom:1.6rem}
+.mix{display:flex;gap:3px;height:.8rem;margin-top:auto}.mix i{flex:var(--n);background:var(--c);border-radius:99px}
+.foot{display:flex;justify-content:space-between;color:var(--grey)}
+.base{display:flex;gap:.4rem;margin-top:1.75rem}
+.base div{flex:var(--n) 1 0;min-width:5.6rem;background:var(--c);color:var(--t,#000);border-radius:22px;padding:1rem 1.2rem;min-height:8.5rem;display:flex;flex-direction:column;justify-content:space-between}
+.base b{font-size:2.6rem;letter-spacing:-.045em;line-height:1}
+@media(max-width:46rem){.base{flex-direction:column}.base div{min-height:0;flex:none;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:1rem;width:calc(46% + var(--p)*.5%)}}
+.sq{border-radius:3px}
+.use{margin-top:1rem}.use>div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) 5.6rem;gap:1.25rem;align-items:center;padding:.8rem 0;border-top:1px solid var(--line)}
+.use>div:first-child{border:0}.use b,.use small{display:block}.use b{font-size:1.15rem;letter-spacing:-.016em;line-height:1.25}
+.ub{display:flex;gap:2px;height:1.5rem}.ub i{border-radius:5px;min-width:0}
+.un{text-align:right}.un b{font-size:1.5rem}.un small{white-space:nowrap}
+@media(max-width:40rem){nav{gap:0 .62rem;font-size:.94rem;letter-spacing:-.015em}nav i{margin-left:.25rem;min-width:1.35rem;height:1.35rem}.use>div{grid-template-columns:1fr auto;gap:.6rem 1rem}.ub{grid-column:1/-1;grid-row:2;height:1rem}}
+.plain{padding-top:clamp(1.4rem,2.4vw,2rem)}.idle{display:grid;gap:.7rem;margin-top:1.5rem}.idle p{margin:0}.idle .btn{margin-top:.8rem}
+.undo{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1rem}
+.hint{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:space-between;align-items:center;width:100%;margin-top:clamp(3.5rem,6vw,5.5rem);padding:1.75rem 0;border-block:1px solid var(--line)}
+.hint b{display:block;font-size:clamp(1.5rem,2.3vw,2.1rem);letter-spacing:-.03em;line-height:1.15}
+.half{max-width:44rem}
+.done{background:var(--panel);border-radius:34px;padding:2rem;display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center}
+.done>span:nth-child(2){flex:1 1 14rem}
+@media(hover:hover) and (pointer:fine){nav button:hover,.sub button:hover{color:#000}.pickrow:hover{background:var(--panel)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+button:disabled{opacity:.5;cursor:default}
+b,p,small,li,h2{overflow-wrap:anywhere}
+.cards button.panel{width:100%;transition:transform 200ms var(--out)}.cards button.panel:active{transform:scale(.985)}
+.cards p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.ico b{font-size:1.35rem;color:var(--s)}.panel>.ico b{font-size:2.1rem;letter-spacing:-.04em}
+.q-owner{--c:#000}.q-checked{--c:#4a4a4a}.q-web{--c:#a8a8a8}.q-guess{--c:#fff;box-shadow:inset 0 0 0 2px #8a8a8a}
+.base .q-owner,.base .q-checked{color:#fff}.base .q-guess{--c:#fff;box-shadow:inset 0 0 0 2px #dcdcdc}
+.mix .q-guess{--c:#dadada;box-shadow:none}
+.seg{display:inline-flex;gap:.35rem}.seg button{border-radius:99px;padding:.5rem 1rem;background:var(--panel);font-weight:600;color:#000}.seg [aria-pressed=true]{background:#000;color:#fff}
+.sub.wrap{flex-wrap:wrap}
+.dev{align-items:end}.bars span{height:100%;border-radius:6px}.bars u{padding:0;border:0;display:block}
+.bars button{width:100%;min-height:22px;display:grid;place-items:center;margin-bottom:-6px}.bars button u{background:#000}.bars em{min-height:22px;margin-bottom:-6px;display:block}
+.read{min-height:1.5rem;margin:.9rem 0 .4rem;color:#000}
+.lines{list-style:none;margin:0;padding:0}.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1rem;padding:.8rem 0;border-top:1px solid var(--line)}.lines li:first-child{border:0}
+.lines li>small:last-child{grid-column:1/-1}.lines li.off b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.lines.people li{grid-template-columns:minmax(0,1fr) auto;align-items:center}.lines.people small{display:block}
+.quiet{font-weight:600;color:var(--grey);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.code{font-size:clamp(2.6rem,6vw,4rem);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;margin:.6rem 0 1.2rem}
+.text{margin-top:1rem;display:grid;gap:.7rem}.text ul{margin:0;padding-left:1.2rem}.text h3{font-size:1.1rem;margin-top:.4rem}.text.cut{max-height:15rem;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.way.flat li{display:block}.way.flat li p{margin-top:.25rem}.way .res{text-align:right;display:grid;gap:.25rem}
+.back{display:none}
+@media(max-width:59.99rem){.pick .panel{display:none}.pick.on>:first-child{display:none}.pick.on .panel{display:block}.pick .back{display:inline-block;margin-bottom:3rem}}
+.entry{border-top:1px solid var(--line)}.entry:first-child{border-top:0}
+.entry>button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1.5rem;padding:1.1rem 0}
+.entry>button b{font-size:1.2rem;letter-spacing:-.016em;line-height:1.25}.entry>button>span:first-child{display:grid;gap:.2rem;max-width:44rem}
+.entry>button>.tag{align-self:start;white-space:nowrap}
+.entry>div{padding:0 0 1.4rem;max-width:44rem;display:grid;gap:.9rem;justify-items:start}
+.pill{display:inline-block;border-radius:99px;background:#000;color:#fff;padding:.05rem .7rem;font-size:.95rem;margin-left:.5rem;vertical-align:.08em}
+.opts2{display:flex;flex-wrap:wrap;gap:.6rem}
+.band{position:fixed;inset:auto 0 0;background:#000;color:#fff;padding:.9rem var(--gut);z-index:5;font-weight:600}
+.sign{max-width:30rem;margin-top:clamp(2.75rem,8vw,6rem);display:grid;gap:1.4rem}.sign label{display:grid;gap:.5rem;font-weight:600}.sign input{background:var(--panel);width:100%;padding:1rem 1.4rem;font-weight:400}.sign .btn{justify-self:start}
+.note{color:var(--grey);max-width:38em;margin-top:1.75rem}
+.gap{margin-top:3.25rem}
+@media(max-width:46rem){.row>small{white-space:normal;text-align:right}.head{margin-bottom:3.5rem}.entry>button{grid-template-columns:1fr}.undo{align-items:flex-start}}
+@media(max-width:40rem){header{gap:.75rem}nav{flex-wrap:nowrap;gap:0;justify-content:space-between;width:100%;font-size:clamp(.8rem,3.75vw,.94rem)}nav i{min-width:1.25rem;height:1.25rem;font-size:.85rem;margin-left:.2rem}.brand b{font-size:1.25rem}.mark{width:2.6rem}}
+@media(hover:hover) and (pointer:fine){.cards button.panel:hover h2,.entry>button:hover b,.quiet:hover{color:#000;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.bars span:hover i{background:#6b6b6b}.bars span:hover i.z{background:#cfcfcf}}
+</style>
+</head>
+<body><div class="app">
+<header><span class="brand"><svg class="mark" viewBox="0 0 96 64" aria-hidden="true"><path d="M30 6a26 26 0 100 52 26 26 0 000-52zm0 11a15 15 0 110 30 15 15 0 010-30z"/><circle cx="66" cy="32" r="31" fill="#fff"/><circle cx="66" cy="32" r="26"/></svg><b>Second Thoughts.</b></span><nav id="nav" aria-label="Main" hidden></nav></header>
+<main id="main"></main></div>
+<div class="band" id="band" role="status" hidden></div>
+<script>
+"use strict"
+/* Every text here was written by some agent. h`...` masks all values it is given, and only what came out of h may be
+   shown. There is exactly one place that sets innerHTML, see show(). */
+class Safe { constructor(s) { this.s = s } }
+const mask = t => String(t).replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`)
+const put = v => v instanceof Safe ? v.s : Array.isArray(v) ? v.map(put).join('') : v == null || v === false ? '' : mask(v)
+const h = (parts, ...values) => new Safe(parts.reduce((out, p, i) => out + put(values[i - 1]) + p))
+const show = (place, x) => { if (!(x instanceof Safe)) throw new Error('not masked'); place.innerHTML = x.s }
+const $ = s => document.querySelector(s)
+
+/* Words */
+const SOURCE = {owner: 'You said so', checked: 'Checked', web: 'From the web', guess: 'A guess'}
+const SHARE = {owner: 'From you', checked: 'Checked', web: 'Web', guess: 'Guess'}
+const AREA = {preferences: 'Your preferences', devices: 'Your devices', knowledge: 'Things learned', health: 'Health', personal: 'Personal'}
+const STATUS = {active: 'Active', waiting: 'Waiting', idea: 'Idea', parked: 'Parked', done: 'Done'}
+const VIEWS = ['overview', 'reports', 'contents', 'usage', 'disputed']
+const ICON = {ok: 'M5 12.5l4.5 4.5L19 7.5', split: 'M12 20v-7L6 5M12 13l6-8', wait: 'M12 6v6l4 2.5M12 3a9 9 0 100 18 9 9 0 000-18z', up: 'M12 20V5M6 11l6-6 6 6',
+  lock: 'M5 11h14v9H5zM8 11V8a4 4 0 018 0v3', note: 'M5 6h14M5 12h14M5 18h8', home: 'M4 11l8-7 8 7v9H4z', minus: 'M5 12h14'}
+const OUTCOME = {Waiting: ['wait'], Stuck: ['wait', 1], Disputed: ['split', 1], Updated: ['up'], New: ['ok'], Settled: ['ok'], Confirmed: ['ok'], Withdrawn: ['minus'], 'Set aside': ['minus'], 'Nothing new': ['minus'], Locked: ['lock']}
+const ico = (name, dark) => h`<span class="ico" style="--c:${dark ? '#000' : 'var(--soft)'};--s:${dark ? '#fff' : '#000'}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${ICON[name]}"/></svg></span>`
+const initial = s => h`<span class="ico" style="--c:#000;--s:#fff" aria-hidden="true"><b>${[...s][0].toUpperCase()}</b></span>`
+const source = q => h`<span class="tag"><i class="dot q-${q}"></i>${SOURCE[q]}</span>`
+
+/* State */
+let D = null, seen = '', online = true, view = 'overview', hours = 24, busy = false, readout = ''
+let picked = '', opened = false, device = '', whole = new Set(), texts = {}      // reports
+let area = '', query = '', entry = ''                                             // contents
+let all = false, allIdle = false, dispute = '', saved = null, problem = '', code = ''
+
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s
+const who = n => n === 'web-view' ? 'You' : n.length < 3 ? n.toUpperCase() : cap(n.replace(/-/g, ' '))
+const from = n => n === 'web-view' ? 'from you' : 'from ' + who(n)
+const many = (n, one, more) => `${n} ${n === 1 ? one : more}`
+const time = t => new Date(t).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})
+const day = t => new Date(t).toLocaleDateString('en-GB', {day: 'numeric', month: 'long'})
+const ago = t => Math.round((new Date(D.now).setHours(12, 0, 0, 0) - new Date(t).setHours(12, 0, 0, 0)) / 864e5)
+const dayName = t => ({0: 'Today', 1: 'Yesterday'})[ago(t)] || day(t)
+const inText = t => ago(t) < 2 ? dayName(t).toLowerCase() : day(t)
+const daysAgo = t => { const n = ago(t); return n < 1 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago` }
+const middle = l => { const s = [...l].sort((a, b) => a - b); return s.length ? s[s.length >> 1] : 0 }
+const areaOf = id => id.split('/')[0]
+const findArea = b => D.areas.find(x => x.name === b)
+const areaName = b => AREA[b] || findArea(b)?.title || cap(b.replace(/-/g, ' '))
+const entries = () => D.areas.flatMap(b => b.entries || [])
+
+/* Titles: the ones made by the model first, otherwise from the id */
+function title(id) {
+  const k = id.replace(/@\d+$/, ''), rest = k.split('/').slice(1).join(' ')
+  return rest === 'status' ? `Status of ${areaName(areaOf(k))}` : D.titles[k] || cap(rest.replace(/-/g, ' '))
+}
+const isId = z => /^[a-z0-9-]+\/[a-z0-9-]+@\d+$/.test(z)
+const targetOf = x => x.split(':').slice(1).join(':').trim()
+function reportTitle(m) {
+  if (m.locked) return 'Locked entry'
+  const made = m.text.match(/^New (?:document|project):[ ]*(.+)/)
+  if (made) return made[1]
+  const id = m.result.map(targetOf).find(isId)
+  const line = m.text.split('\n')[0]
+  return id ? title(id) : line.length > 52 ? line.slice(0, 50).replace(/\s+\S*$/, '') + ' …' : line
+}
+function outcome(m) {
+  if (m.locked) return 'Locked'
+  if (m.state !== 'done') return m.state === 'stuck' ? 'Stuck' : 'Waiting'
+  if (openDispute(m)) return 'Disputed'
+  const r = m.result[0] || ''
+  return m.result.some(x => x.startsWith('disputed')) ? 'Settled' : /^new/.test(r) ? 'New' : /^(discarded|already known)/.test(r) ? 'Nothing new' : /^settled/.test(r) ? 'Settled'
+    : /^confirmed/.test(r) ? 'Confirmed' : /^invalid/.test(r) ? 'Withdrawn' : /^set aside/.test(r) ? 'Set aside' : 'Updated'
+}
+const openDispute = m => m.result.filter(x => x.startsWith('disputed')).map(x => targetOf(x).replace(/@\d+$/, '')).find(k => D.disputed.some(d => d.id === k))
+const outcomeIcon = m => ico(...OUTCOME[outcome(m)])
+
+/* Reported text with lists, headings and tables in a simple form */
+function flow(text) {
+  const out = [], plain = s => s.replace(/`/g, '').replace(/\*\*(\S(?:.*?\S)?)\*\*/g, '$1')
+  let list = [], para = []
+  const end = () => { if (para.length) out.push(h`<p>${plain(para.join(' '))}</p>`); if (list.length) out.push(h`<ul>${list.map(x => h`<li>${plain(x)}</li>`)}</ul>`); para = []; list = [] }
+  for (const z of text.replace(/^New (document|project):.*\n/, '').replace(/^Status: \w+\n?/m, '').split('\n')) {
+    const item = z.match(/^\s*[-*] (.*)/)
+    if (!z.trim()) end()
+    else if (/^#+ /.test(z)) { end(); out.push(h`<h3>${plain(z.replace(/^#+ /, ''))}</h3>`) }
+    else if (/^\s*\|/.test(z)) { end(); if (!/^[\s|:-]+$/.test(z)) out.push(h`<p>${plain(z.split('|').map(x => x.trim()).filter(Boolean).join(', '))}</p>`) }
+    else if (item) { if (para.length) end(); list.push(item[1]) }
+    else if (list.length) list[list.length - 1] += ' ' + z.trim()
+    else para.push(z.trim())
+  }
+  end(); return out
+}
+
+/* Connection */
+async function ask(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Second-Thoughts': '1'}, body: JSON.stringify(body)})
+  const d = await r.json()
+  if (!r.ok) throw Object.assign(new Error(d.error || 'That did not work'), {status: r.status})
+  return d
+}
+async function load(now = false) {
+  let d
+  try { d = await ask('/api/data') } catch (x) {
+    if (x.status === 401) { D = null; return signIn() }
+    online = false
+    if (D) band(); else if (!$('#sign')) show($('#main'), h`<div class="head"><h1>No connection.</h1><p>The server does not answer. Is it running, and is this device in the same private network?</p></div>`)
+    return
+  }
+  const fresh = JSON.stringify({...d, now: 0}), changed = fresh !== seen || !online
+  D = d; seen = fresh; online = true; band()
+  // Whoever is typing is not disturbed
+  if (now || changed && !/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) draw()
+}
+function band() {
+  $('#band').hidden = online
+  $('#band').textContent = online ? '' : `No connection to the server. This is from ${new Date(D.now).toDateString() === new Date().toDateString() ? '' : day(D.now) + ', '}${time(D.now)}.`
+}
+
+/* Building blocks */
+const head = (a, b) => h`<div class="head"><h1>${a}</h1><p>${b}</p></div>`
+const reportRow = (m, pick) => h`<button class="row ${pick ? 'pickrow' : ''}" data-act="report" data-id="${m.id}" ${pick ? h`aria-pressed="${String(m.id === picked)}"` : ''}>${outcomeIcon(m)}<span><b>${reportTitle(m)}</b><small>${m.locked ? cap(from(m.from)) : `${areaName(m.area)}, ${from(m.from)}`}</small></span><small>${pick ? outcome(m) : ago(m.at) ? dayName(m.at) : time(m.at)}</small></button>`
+
+function savedCard() {
+  return saved && h`<section class="done" role="status">${ico('ok', 1)}<span><h2>${saved.head}</h2><small>${saved.text}</small></span><button class="btn" data-act="undo">Undo</button></section>`
+}
+const problemCard = () => problem && h`<p class="done" role="alert"><b>${problem}</b></p>`
+function disputeCard() {
+  const s = D.disputed.find(x => x.id === dispute) || D.disputed[0]
+  if (!s) return ''
+  const side = (text, q, d, choice) => h`<div class="opt"><span class="tag"><i class="dot q-${q}"></i>${SOURCE[q]}, ${inText(d)}</span><p>${text}</p><button class="btn k" data-act="settle" data-choice="${choice}">This is right</button></div>`
+  return h`<section class="panel" aria-label="Disputed entry" data-dispute="${s.id}">${ico('split', 1)}<h2>Which one is right?</h2><small>${title(s.id)}, ${areaName(areaOf(s.id))}</small>
+    <div class="opts">${side(s.statement, s.source, s.date, 'old')}${side(s.counter_statement, s.counter_source, s.counter_date, 'new')}</div>
+    <div class="more"><button class="btn" data-act="settle" data-choice="both">Both are right</button><form id="own"><input maxlength="300" aria-label="Neither, but" placeholder="Neither, but …"><button class="btn k">Save</button></form></div></section>`
+}
+function based() {
+  const n = Object.keys(SHARE).map(q => [q, D.areas.reduce((s, b) => s + (b.sources?.[q] || 0), 0)]).filter(x => x[1]), sum = n.reduce((s, x) => s + x[1], 0)
+  return h`<div class="sub"><h2>What it is based on</h2></div>${sum ? h`<div class="base">${n.map(([q, x]) => h`<div class="q-${q}" style="--n:${x};--p:${Math.round(x / sum * 100)}"><b>${x}</b>${SHARE[q]}</div>`)}</div>` : h`<p class="note">Nothing saved yet.</p>`}`
+}
+
+/* Who used it: 24 bars, whatever the period */
+function activity() {
+  const end = D.now, start = end - hours * 36e5, step = (end - start) / 24, slot = t => Math.min(23, Math.floor((t - start) / step))
+  const rows = D.agents.map(n => {
+    const bars = Array(24).fill(0), marks = Array(24).fill(null)
+    for (const [t, name, command] of D.calls) if (name === n && t >= start && t <= end && command !== 'report') bars[slot(t)]++
+    for (const m of D.reports) if (m.from === n && m.at >= start && m.at <= end) (marks[slot(m.at)] ||= []).push(m)
+    return {n, bars, marks, sum: bars.reduce((a, b) => a + b, 0), last: Math.max(0, ...D.calls.filter(c => c[1] === n).map(c => c[0]))}
+  })
+  const top = Math.max(1, ...rows.flatMap(r => r.bars))
+  const label = (r, i) => `${time(start + i * step)} to ${time(start + (i + 1) * step)}, ${who(r.n)}: ${[many(r.bars[i], 'lookup', 'lookups'), r.marks[i] && many(r.marks[i].length, 'report', 'reports')].filter(Boolean).join(', ')}`
+  return h`<section class="act"><div class="sub wrap"><h2>${hours === 24 ? 'Who used it today' : 'Who used it just now'}</h2><div class="seg" role="group" aria-label="Period">${[24, 3].map(n => h`<button data-act="hours" data-n="${n}" aria-pressed="${String(n === hours)}">${n} hours</button>`)}</div></div>
+    ${rows.length ? h`<div class="key"><span class="tag"><i class="dot" style="--c:#000;border-radius:3px;width:.6rem;height:1rem"></i>Looked something up</span><span class="tag"><i class="dot" style="--c:#000"></i>Reported something new</span></div><p class="read" id="read">${readout}</p>
+    ${rows.map(r => h`<div class="dev"><span><b>${who(r.n)}</b><small>${r.last ? `last at ${ago(r.last) ? 'yesterday, ' : ''}${time(r.last)}` : 'quiet for a day'}</small></span><div class="bars" role="group" aria-label="${who(r.n)}: ${many(r.sum, 'lookup', 'lookups')} in ${hours} hours">${r.bars.map((v, i) => h`<span data-read="${label(r, i)}"><i class="${v ? '' : 'z'}" style="height:${v ? Math.round(8 + Math.sqrt(v / top) * 70) : 4}%"></i>${r.marks[i] ? h`<button data-act="report" data-id="${r.marks[i].at(0).id}" aria-label="${label(r, i)}"><u></u></button>` : h`<em></em>`}</span>`)}</div><span class="n" aria-hidden="true">${r.sum}</span></div>`)}
+    <div class="hours"><div><small>${hours} hours ago</small><small>Now</small></div></div>`
+    : h`<p class="note">No agent has a key yet. Create the first one on the server: python -m second_thoughts.keys add laptop --full --owner</p>`}</section>`
+}
+
+/* Overview */
+function machine() {
+  const today = D.reports.filter(m => !ago(m.at)), check = middle(today.filter(m => m.seconds != null).map(m => m.seconds)), search = middle(D.calls.filter(c => c[2] === 'search').map(c => c[3]))
+  const b = D.backup_minutes, late = D.backup && (b == null || b > 180)
+  return [
+    ['Waiting reports', D.waiting, 'Normal: up to 5', D.waiting > 5],
+    ['Time to check a report', check ? `${check} s` : 'None today', 'Normal: under 60 s', check > 60],
+    ['Time for a search', search ? `${search} ms` : 'None today', 'Normal: under 500 ms', search > 500],
+    ['Last backup', !D.backup ? 'Not set up' : b == null ? 'Never' : b < 120 ? `${b} min ago` : `${Math.round(b / 60)} h ago`, 'Normal: under 3 h', late],
+    ['Disputed entries', D.disputed.length, 'Normal: none', D.disputed.length > 0],
+    ['Outdated passages in documents', D.outdated, 'Normal: none', D.outdated > 0]]
+}
+function overview() {
+  const today = D.reports.filter(m => !ago(m.at) && m.from !== 'web-view').length, n = D.disputed.length, late = D.backup && (D.backup_minutes == null || D.backup_minutes > 180)
+  const trouble = [...D.warnings, ...(late ? ['The backup is overdue'] : [])], idle = usage().idle.length
+  const latest = D.reports.filter((m, i, l) => l.findIndex(x => reportTitle(x) === reportTitle(m)) === i).slice(0, 4)
+  const left = [savedCard(), problemCard(), disputeCard()].filter(Boolean)
+  return h`${head(trouble.length ? 'Something needs attention.' : n ? (n === 1 ? 'One thing needs your answer.' : `${n} things need your answer.`) : 'All good. Nothing needs you.',
+    trouble.length ? h`<b>${trouble.join('. ')}.</b>` : h`<b>${today ? `Your agents sent ${many(today, 'report', 'reports')} today.` : 'No reports today so far.'}</b> ${D.waiting ? `${D.waiting === 1 ? 'One is' : D.waiting + ' are'} still waiting to be checked.` : today ? 'All of them are checked.' : ''}`)}
+  <div class="two">${left.length ? h`<div class="opts" style="grid-template-columns:minmax(0,1fr);margin:0;gap:${saved ? '3rem' : '1rem'}">${left}</div>` : ''}<section><div class="sub"><h2>Latest reports</h2><button data-act="go" data-to="reports">See all</button></div><div class="list">${latest.map(m => reportRow(m))}</div>${latest.length ? '' : h`<p class="note">Nothing reported yet. As soon as an agent reports something, it shows up here.</p>`}</section></div>
+  ${activity()}
+  <button class="hint" data-act="go" data-to="usage"><span><b>${idle ? `${many(idle, 'entry was', 'entries were')} never used` : 'Every entry gets used'}</b><small>See what your agents read, and what they never touch.</small></span><span class="btn k">Open usage</span></button>
+  <div class="two gap"><section><div class="sub"><h2>How the server is doing</h2></div><ul class="lines">${machine().map(([a, b, c, off]) => h`<li class="${off ? 'off' : ''}"><span>${a}</span><b>${b}</b><small>${c}${off ? ', worth a look' : ''}</small></li>`)}</ul></section>
+  <section><div class="sub"><h2>Who may open this page</h2><button data-act="code">Add device</button></div>
+    ${code && h`<p>On the new device, open <b>${location.host}</b> and enter this code. It is valid for 10 minutes.</p><p class="code">${code.slice(0, 3)} ${code.slice(3)}</p>`}
+    <ul class="lines people">${D.devices.map(g => h`<li><span><b>${g.name}</b><small>${g.name === D.me ? 'this device, ' : ''}since ${day(g.since)}</small></span><button class="quiet" data-act="sign-out" data-name="${g.name}">Sign out</button></li>`)}</ul></section></div>`
+}
+
+/* Reports */
+function reports() {
+  const list = D.reports.filter(m => !device || m.from === device), m = list.find(x => x.id === picked) || list[0], names = [...new Set([...D.agents, ...D.reports.map(m => m.from)])]
+  if (m) picked = m.id
+  let last = ''
+  return h`${head('What came in.', h`Every report from your agents, <b>and what became of it.</b>`)}
+  <div class="two pick ${opened ? 'on' : ''}"><section><div class="chips" role="group" aria-label="Filter by device">${['', ...names].map(n => h`<button data-act="device" data-name="${n}" aria-pressed="${String(n === device)}">${n ? who(n) : 'All'}</button>`)}</div>
+    <div class="list">${list.map(x => { const d = dayName(x.at), first = d !== last; last = d; return h`${first ? h`<div class="day">${d}</div>` : ''}${reportRow(x, true)}` })}</div>${m ? '' : h`<p class="note">Nothing reported ${device ? 'by this device ' : ''}yet.</p>`}</section>${m ? reportCard(m) : ''}</div>`
+}
+function reportCard(m) {
+  const o = outcome(m), done = m.state === 'done', back = h`<button class="quiet back" data-act="back">Back to the list</button>`
+  const reported = h`<li><b>Reported</b><small>${ago(m.at) ? dayName(m.at) + ', ' : ''}${time(m.at)}, ${from(m.from)}</small></li>`
+  if (m.locked) return h`<section class="panel stick" aria-live="polite">${outcomeIcon(m)}${back}<small>Locked area</small><p class="big">The content stays hidden.</p><ul class="way">${reported}<li><b>Result</b><small>${done ? 'Saved' : 'Not yet'}</small></li></ul><p class="note">Only keys with full access read locked areas. A report that has not been checked yet could be private, so it counts as locked too.</p></section>`
+  const text = texts[m.id] || m.text, short = text.length <= 180 && !text.includes('\n'), open = whole.has(m.id) || text.length <= 700 && !m.more
+  const result = m.result.map(x => { const id = targetOf(x), k = id.replace(/@\d+$/, ''); return isId(id) ? h`<span>${entries().some(e => e.id === k) ? h`<button class="quiet" data-act="entry" data-id="${k}">${title(k)}</button>` : title(k)}<small> ${x.split(':')[0]}</small></span>` : h`<small>${cap(x)}</small>` })
+  return h`<section class="panel stick" aria-live="polite">${outcomeIcon(m)}${back}<small>${m.area ? areaName(m.area) : 'No area yet'}</small>
+    ${short ? h`<p class="big">${text}</p>` : h`<p class="big">${reportTitle(m)}</p><div class="text ${open ? '' : 'cut'}">${flow(text)}</div>${open ? '' : h`<button class="quiet" data-act="whole" data-id="${m.id}">Show all of it</button>`}`}
+    <ul class="way">${reported}<li><b>Checked</b><small>${m.direct ? (m.from === 'web-view' ? 'Your own decision' : 'Entered directly, word for word') : !done ? (m.state === 'stuck' ? 'The sorter could not handle it' : 'Waiting its turn') : m.seconds != null ? `in ${many(Math.max(1, m.seconds), 'second', 'seconds')}` : 'Yes'}</small></li>
+    <li><b>Result</b>${done && result.length ? h`<span class="res">${result}</span>` : h`<small>${done ? o : 'Not yet'}</small>`}</li><li><b>Based on</b>${source(m.source)}</li></ul>
+    ${m.quote || m.proof ? h`<ul class="way flat" style="margin-top:.5rem">${m.quote && h`<li><b>${m.source === 'owner' || m.from === 'web-view' ? 'Your words' : 'Quote'}</b><p>“${m.quote}”</p></li>`}${m.proof && h`<li><b>Proof</b><p>${m.proof}</p></li>`}</ul>` : ''}
+    ${openDispute(m) ? h`<div class="more"><button class="btn k" data-act="dispute" data-id="${openDispute(m)}">Settle it</button></div>` : ''}</section>`
+}
+
+/* Contents */
+function contents() {
+  const projects = D.areas.filter(b => b.kind === 'projects').length, n = D.areas.reduce((s, b) => s + b.count, 0)
+  return h`${head('What your agents know.', h`<b>${many(n, 'entry', 'entries')}</b> in ${many(projects, 'project', 'projects')} and ${D.areas.length - projects} other areas.`)}
+  <input class="find" id="find" type="search" aria-label="Search all entries" placeholder="Search all entries" value="${query}"><div id="found">${found()}</div>`
+}
+function entryRow(x, withArea) {
+  const open = entry === x.id, t = texts[x.id]
+  return h`<div class="entry"><button data-act="open" data-id="${x.id}" aria-expanded="${String(open)}"><span><b>${title(x.id)}${x.state === 'disputed' ? h`<span class="pill">Disputed</span>` : ''}</b><span>${x.statement}</span><small>${withArea ? areaName(areaOf(x.id)) + ', ' : ''}${day(x.date)}</small></span>${source(x.source)}</button>
+    ${open && t ? h`<div>${t.text ? h`<div class="text">${flow(t.text)}</div>` : ''}${t.proof ? h`<small>Proof: ${t.proof}</small>` : ''}${use(x.id)}<span class="opts2">${x.state === 'disputed' ? h`<button class="btn k" data-act="dispute" data-id="${x.id}">Settle it</button>` : x.is_status ? '' : h`<button class="btn" style="background:var(--panel)" data-act="aside" data-id="${x.id}">No longer needed</button>`}</span></div>` : ''}</div>`
+}
+function use(id) {
+  const u = D.usage.entries[id]
+  if (!u) return h`<small>Never used since ${day(D.usage.since)}.</small>`
+  return h`<small>Used by ${Object.entries(u).map(([n, [r, , f]]) => `${who(n)} (${[r && r + '× opened', f && f + '× found'].filter(Boolean).join(', ')})`).join(', ')}.</small>`
+}
+function found() {
+  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean), one = findArea(area), notes = [savedCard(), problemCard()].filter(Boolean), top = notes.length ? h`<div style="margin-bottom:2.5rem">${notes}</div>` : ''
+  if (words.length) {
+    const hits = entries().filter(x => words.every(w => `${x.statement} ${x.id} ${title(x.id)} ${areaName(areaOf(x.id))}`.toLowerCase().includes(w)))
+    return h`${top}<div class="sub"><h2>${hits.length ? many(hits.length, 'match', 'matches') : 'No match'}</h2></div>${hits.length ? hits.slice(0, 60).map(x => entryRow(x, true)) : h`<p class="note">This search looks for exactly these words. Try another one.</p>`}${hits.length > 60 ? h`<p class="note">These are the first 60.</p>` : ''}`
+  }
+  if (one && !one.locked) return h`${top}<button class="quiet" data-act="area" data-name="">All areas</button><div class="sub" style="margin-top:1.5rem"><h2>${areaName(one.name)}</h2><small>${many(one.count, 'entry', 'entries')}</small></div>${one.entries.map(x => entryRow(x))}${one.count ? '' : h`<p class="note">Nothing saved here yet.</p>`}`
+  const order = {active: 0, waiting: 1, idea: 2, parked: 3, done: 4}, p = D.areas.filter(b => b.kind === 'projects').sort((a, b) => (order[a.status] ?? 5) - (order[b.status] ?? 5) || b.count - a.count)
+  const rest = D.areas.filter(b => b.kind !== 'projects').sort((a, b) => a.locked - b.locked)
+  return h`${top}${p.length ? h`<div class="cards">${p.map(b => h`<button class="panel" data-act="area" data-name="${b.name}">${initial(areaName(b.name))}<h2>${areaName(b.name)}</h2><p>${b.statement || 'No status yet.'}</p><span class="mix" aria-hidden="true">${Object.keys(SHARE).map(q => b.sources[q] ? h`<i class="q-${q}" style="--n:${b.sources[q]}"></i>` : '')}</span><span class="foot"><span>${many(b.count, 'entry', 'entries')}</span><span>${STATUS[b.status] || ''}</span></span></button>`)}</div>` : h`<p class="note">No projects yet. Tell one of your agents to create one.</p>`}
+  <section class="act"><div class="two"><div>${based()}</div><div><div class="sub"><h2>Other areas</h2></div><div class="list">${rest.map(b => b.locked ? h`<div class="row">${ico('lock', 1)}<span><b>${areaName(b.name)}</b></span><small>${many(b.count, 'entry', 'entries')}, locked</small></div>`
+    : h`<button class="row" data-act="area" data-name="${b.name}">${ico(b.name === 'devices' ? 'home' : 'note')}<span><b>${areaName(b.name)}</b></span><small>${many(b.count, 'entry', 'entries')}</small></button>`)}</div></div></div></section>`
+}
+
+/* Usage */
+function usage() {
+  const list = entries().map(x => {
+    const u = Object.entries(D.usage.entries[x.id] || {}), read = u.reduce((s, [, c]) => s + c[0], 0), hit = u.reduce((s, [, c]) => s + c[2], 0)
+    return {...x, read, hit, sum: read + hit, most: u.sort((a, b) => b[1][0] + b[1][2] - a[1][0] - a[1][2])[0]?.[0], last: u.flatMap(([, c]) => [c[1], c[3]]).sort().at(-1)}
+  })
+  const used = list.filter(x => x.sum).sort((a, b) => b.sum - a.sum || b.read - a.read)
+  return {n: list.length, used, idle: list.filter(x => !x.sum).sort((a, b) => a.date < b.date ? -1 : 1)}
+}
+function usagePage() {
+  const {n, used, idle} = usage(), often = used.filter(x => x.sum > 2), rare = used.filter(x => x.sum <= 2), max = Math.max(1, ...used.map(x => x.sum))
+  const row = x => h`<div><span><b>${title(x.id)}</b><small>${areaName(areaOf(x.id))}, mostly ${who(x.most)}</small></span><span class="ub" role="img" aria-label="${x.read} times opened, ${x.hit} times only found"><i style="width:${x.read / max * 100}%;background:#000"></i><i style="width:${x.hit / max * 100}%;background:#bdbdbd"></i></span><span class="un"><b>${x.sum}</b><small>${daysAgo(x.last)}</small></span></div>`
+  return h`${head(!n ? 'Nothing to count yet.' : idle.length ? `${used.length} of ${n} entries get used.` : 'Every entry gets used.', h`Counted since ${day(D.usage.since)}. <b>${idle.length ? `${many(idle.length, 'entry was', 'entries were')} never opened and never found.` : 'Nothing is lying around.'}</b>`)}
+  <div class="two"><section><div class="sub"><h2>Used the most</h2>${often.length > 7 ? h`<button data-act="all">${all ? 'Show less' : `Show all ${often.length}`}</button>` : ''}</div>
+    <div class="key"><span class="tag"><i class="dot sq" style="--c:#000"></i>Opened</span><span class="tag"><i class="dot sq" style="--c:#bdbdbd"></i>Only found in a search</span></div>
+    ${often.length ? h`<div class="use">${(all ? often : often.slice(0, 7)).map(row)}</div>` : h`<p class="note">Nothing was used more than twice so far.</p>`}
+    ${rare.length ? h`<div class="sub gap"><h2>Rarely used</h2><small>Once or twice</small></div><div class="use">${rare.map(row)}</div>` : ''}</section>
+  <section class="panel plain"><h2>Never used</h2><small>Saved, but no agent has needed it so far. That does not make it useless: a rare answer can be the one that counts. Nothing is removed on its own.</small>
+    ${saved || problem ? h`<div style="margin-top:1.2rem;display:grid;gap:.6rem">${saved && h`<div class="undo" role="status" style="margin:0"><small>${saved.text}</small><button class="btn" data-act="undo">Undo</button></div>`}${problem && h`<b role="alert">${problem}</b>`}</div>` : ''}
+    <div class="idle">${idle.length ? (allIdle ? idle : idle.slice(0, 5)).map(x => h`<div class="opt"><p>${title(x.id)}</p><span>${x.statement}</span><small>${areaName(areaOf(x.id))}, saved ${daysAgo(x.date)}</small>${x.is_status ? '' : h`<button class="btn k" data-act="aside" data-id="${x.id}">No longer needed</button>`}</div>`) : h`<div class="opt"><p>Nothing here</p><small>${n ? 'Every entry was used at least once.' : 'No entries yet.'}</small></div>`}</div>${idle.length > 5 ? h`<div class="more"><button class="btn" data-act="allIdle">${allIdle ? 'Show less' : `Show all ${idle.length}`}</button></div>` : ''}</section></div>
+  <p class="note">Only calls from your agents count, not this page and not the sorter. Locked areas are not counted at all.</p>
+  ${activity()}<section class="act">${based()}</section>`
+}
+
+/* Disputed */
+function disputed() {
+  const n = D.disputed.length, card = [savedCard(), problemCard(), disputeCard()].filter(Boolean), current = D.disputed.find(x => x.id === dispute) || D.disputed[0]
+  return h`${head(n ? (n === 1 ? 'Two answers, one question.' : `${n} questions, two answers each.`) : 'Nothing is disputed.', n ? h`Your agents disagree. <b>You decide,</b> and you can undo it.` : h`When your agents disagree, <b>you decide here.</b>`)}
+  <div class="two">${card.length ? h`<div class="opts" style="grid-template-columns:minmax(0,1fr);margin:0;gap:${saved ? '3rem' : '1rem'}">${card}</div>` : ''}<section>${n > 1 ? h`<div class="sub"><h2>All open questions</h2></div><div class="list" style="margin-bottom:3rem">${D.disputed.map(x => h`<button class="row pickrow" data-act="dispute" data-id="${x.id}" aria-pressed="${String(x === current)}">${ico('split', 1)}<span><b>${title(x.id)}</b><small>${areaName(areaOf(x.id))}</small></span></button>`)}</div>` : ''}
+    <div class="sub"><h2>What happens next</h2></div><p style="max-width:34em">Your answer is saved with your name on it, and from then on every agent reads it. A guess or a web page cannot replace it. If it is one of your decisions, no agent can replace it at all.</p></section></div>`
+}
+
+/* Drawing without anything jumping */
+const PAGE = {overview, reports, contents, usage: usagePage, disputed}
+function draw() {
+  if (!D) return
+  const a = document.activeElement, mark = a?.dataset?.act && JSON.stringify(a.dataset), y = scrollY
+  $('#nav').hidden = false
+  show($('#nav'), h`${VIEWS.map(k => h`<button data-act="go" data-to="${k}" ${k === view ? h`aria-current="page"` : ''}>${cap(k)}${k === 'disputed' && D.disputed.length ? h`<i>${D.disputed.length}</i>` : ''}</button>`)}`)
+  show($('#main'), PAGE[view]())
+  scrollTo(0, y)
+  if (mark) [...document.querySelectorAll('[data-act]')].find(x => JSON.stringify(x.dataset) === mark)?.focus({preventScroll: true})
+}
+function go(to) { problem = ''; saved = null; readout = ''; if (location.hash !== '#' + to) { history.pushState(null, '', '#' + to) } view = to; draw(); scrollTo(0, 0) }
+const fromAddress = () => { const v = location.hash.slice(1); view = VIEWS.includes(v) ? v : 'overview' }
+addEventListener('popstate', () => { fromAddress(); saved = null; draw(); scrollTo(0, 0) })
+
+/* What the owner decides. A double click must not hit the next entry */
+async function decide(button, call) {
+  if (busy) return
+  busy = true; problem = ''; saved = null
+  for (const b of document.querySelectorAll('#main .btn')) b.disabled = true
+  if (button) button.textContent = 'Saving …'
+  try { saved = await call() || null } catch (x) { problem = x.message }
+  document.activeElement?.blur(); await load(true)
+  setTimeout(() => { busy = false }, 600)
+}
+async function settle(button, choice, text = '') {
+  const id = $('[data-dispute]').dataset.dispute, d = D.disputed.find(x => x.id === id)
+  await decide(button, async () => {
+    const r = await ask('/api/settle', {id, version: d.version, choice, text})
+    dispute = ''
+    return {report: r.report, head: 'Settled', text: {old: d.statement, new: d.counter_statement, both: 'Both are right.', text}[choice]}
+  })
+}
+const ACT = {
+  go: b => { area = ''; query = ''; opened = false; go(b.dataset.to) },
+  report: b => { picked = b.dataset.id; if (view === 'reports') { opened = true; draw(); if (innerWidth < 960) scrollTo(0, 0) } else { device = ''; opened = true; go('reports') } },
+  back: () => { opened = false; draw() },
+  device: b => { device = b.dataset.name; opened = false; picked = ''; draw() },
+  hours: b => { hours = +b.dataset.n; readout = ''; draw() },
+  all: () => { all = !all; draw() }, allIdle: () => { allIdle = !allIdle; draw() },
+  area: b => { area = b.dataset.name; query = ''; entry = ''; saved = null; problem = ''; draw(); scrollTo(0, 0) },
+  entry: async b => { const id = b.dataset.id; area = areaOf(id); query = ''; entry = id; await fetchEntry(id); go('contents') },
+  open: async b => { const id = b.dataset.id; entry = entry === id ? '' : id; if (entry) await fetchEntry(id); draw() },
+  whole: async b => { const m = D.reports.find(x => x.id === b.dataset.id); if (m.more) try { texts[m.id] = (await ask('/api/report?id=' + encodeURIComponent(m.id))).text } catch { return } whole.add(m.id); draw() },
+  dispute: b => { dispute = b.dataset.id; go('disputed') },
+  settle: b => settle(b, b.dataset.choice),
+  aside: b => { const x = entries().find(e => e.id === b.dataset.id), name = title(x.id); decide(b, async () => ({report: (await ask('/api/set-aside', {id: x.id, version: x.version})).report, head: 'Set aside', text: `“${name}” is no longer used.`})) },
+  undo: b => { const r = saved.report; decide(b, async () => { await ask('/api/undo', {report: r}) }) },
+  code: async () => { try { code = (await ask('/api/code', {})).code; setTimeout(() => { code = ''; draw() }, 6e5) } catch (x) { problem = x.message } draw() },
+  'sign-out': async b => { if (confirm(`Sign out ${b.dataset.name}? The device needs a new code afterwards.`)) { await ask('/api/sign-out', {name: b.dataset.name}).catch(x => { problem = x.message }); load(true) } }}
+async function fetchEntry(id) { try { texts[id] = await ask('/api/entry?id=' + encodeURIComponent(id)) } catch { entry = '' } }
+
+addEventListener('click', ev => { const b = ev.target.closest('[data-act]'); if (b) return ACT[b.dataset.act](b); hint(ev) })
+const hint = ev => { const x = ev.target.closest?.('[data-read]'); if (x && $('#read')) $('#read').textContent = readout = x.dataset.read }
+addEventListener('mouseover', hint)
+addEventListener('input', ev => { if (ev.target.id === 'find') { query = ev.target.value; entry = ''; show($('#found'), found()) } })
+addEventListener('submit', async ev => {
+  ev.preventDefault()
+  if (ev.target.id === 'own') { const text = ev.target.querySelector('input').value.trim(); if (text) settle(ev.target.querySelector('button'), 'text', text) }
+  if (ev.target.id === 'sign') {
+    const f = new FormData(ev.target)
+    try { await ask('/api/sign-in', {code: f.get('code'), name: f.get('name')}); document.activeElement.blur(); await load(true); scrollTo(0, 0) } catch (x) { signIn(x.message) }
+  }
+})
+
+/* Signing in */
+function signIn(message = '') {
+  if ($('#sign') && !message) return
+  const u = navigator.userAgent, name = $('#sign [name=name]')?.value || (/iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Phone' : '')
+  $('#nav').hidden = true
+  show($('#main'), h`<form class="sign" id="sign"><h1>Sign in.</h1><p>You get the code on a device that is already signed in: on the overview, at “Who may open this page”. For the first device, the server makes one: python -m second_thoughts.web code</p>
+    <label>Code<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label><label>Name for this device<input name="name" maxlength="30" value="${name}" placeholder="for example Laptop" required></label>
+    ${message && h`<b role="alert">${message}</b>`}<button class="btn k">Sign in</button></form>`)
+  $('#sign [name=code]').focus()
+}
+
+setInterval(() => { if (!document.hidden && !busy && !$('#sign')) load() }, 10000)
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !busy && !$('#sign')) load() })
+fromAddress(); load(true)
+</script>
+</body>
+</html>

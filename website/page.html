@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Thoughts. A shared memory for AI agents</title>
+<meta name="description" content="Your AI has a second brain. Mine has second thoughts. A shared memory for your AI agents that checks before it remembers.">
+<meta property="og:title" content="Second Thoughts.">
+<meta property="og:description" content="Your AI has a second brain. Mine has second thoughts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -15 98 98'%3E%3Crect x='-3' y='-15' width='98' height='98' fill='%23fff'/%3E%3Cpath d='M30 6a26 26 0 100 52 26 26 0 000-52zm0 11a15 15 0 110 30 15 15 0 010-30z'/%3E%3Ccircle cx='66' cy='32' r='31' fill='%23fff'/%3E%3Ccircle cx='66' cy='32' r='26'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Host Grotesk";src:url(data:font/woff2;base64,@@F1@@) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Sometype Mono";src:url(data:font/woff2;base64,@@F2@@) format("woff2");font-weight:400 600;font-display:swap}
+:root{
+  --ink:#000;--grey:#6b6b6b;--panel:#f3f3f3;--line:#dcdcdc;
+  --orange:#000;--violet:#000;--red:#000;--green:#000;--blue:#000;--sun:#000;
+  --out:cubic-bezier(.23,1,.32,1);--gut:clamp(1.25rem,5vw,4.5rem)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:2rem;-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.55 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
+h1{font-size:20vw;line-height:.88;letter-spacing:-.05em;margin-left:-.04em}
+@media(min-width:60rem){h1{font-size:min(9.7vw,8.9rem)}}
+.claim{font-size:clamp(1.45rem,2.05vw,1.9rem);line-height:1.16;letter-spacing:-.025em;font-weight:600;margin-top:2rem;max-width:17em}
+.huge{font-size:clamp(2.9rem,5.7vw,5.2rem);line-height:.98}
+h2{font-size:clamp(2.4rem,4.7vw,4.25rem);line-height:1.02;letter-spacing:-.038em}
+h3{font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.12;letter-spacing:-.025em}
+p{margin:0;text-wrap:pretty;max-width:62ch}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
+code,pre{font-family:"Sometype Mono",ui-monospace,monospace}
+:not(pre)>code{font-size:.92em;background:var(--panel);padding:.12em .38em;border-radius:.4em;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:92rem;margin-inline:auto;padding-inline:var(--gut)}
+.skip{position:absolute;left:-99rem;z-index:5}
+.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+section{padding-block:clamp(4.5rem,9vw,8rem)}
+/* Shared two-column axis: big type left, reading text right */
+.split{display:grid;gap:2rem}
+.split>*{min-width:0}
+@media(min-width:60rem){.split{grid-template-columns:1fr 1fr;column-gap:4rem}}
+
+/* Hero */
+.hero .wrap{display:grid;gap:3.5rem}
+.intro{display:flex;flex-direction:column;padding-top:2.25rem}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.mark{width:clamp(4rem,6.4vw,5.75rem);display:block}
+.top nav{display:flex;gap:.25rem 1.5rem;font-weight:600;font-size:1rem}
+.top nav a{text-decoration:none;padding:.6rem 0}
+@media(max-width:40rem){.top nav .wide{display:none}}
+.intro h1{margin-top:clamp(4rem,12vw,6rem)}
+.lead{font-size:1.25rem;line-height:1.42;margin-top:.9rem;color:var(--grey);max-width:33ch}
+.go{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;align-items:center;margin-top:2rem;font-weight:600}
+.cta{background:#000;color:#fff;text-decoration:none;border-radius:99px;padding:.95rem 1.7rem;transition:transform 160ms var(--out)}
+.cta:active,.copy:active,.pick:active{transform:scale(.98)}
+.go a+a{color:var(--grey);text-decoration:none;padding:.6rem 0}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;height:33rem;overflow:hidden;font-size:clamp(.8125rem,1.05vw,.9375rem);line-height:1.35;margin-inline:-.75rem;padding-inline:.75rem}
+.col{display:grid;gap:2.25rem;align-content:start}
+.col:first-child{margin-top:-1.5rem}.col:last-child{margin-top:-5rem}
+@media(min-width:60rem){
+  .hero .wrap{grid-template-columns:1.12fr 1fr;gap:3rem;height:clamp(42rem,56vw,54rem)}
+  .intro{padding-block:2.75rem 4rem}.intro h1{margin-top:auto}
+  .wall{height:auto;min-height:0;gap:1.75rem}
+}
+.card{position:relative;background:var(--panel);border-radius:26px;padding:.6rem}
+.card>div{background:#fff;border-radius:18px;padding:4.7rem 1rem 1rem;overflow:hidden}
+.ico{position:absolute;left:-.55rem;top:1.4rem;width:3.4rem;height:3.4rem;border-radius:15px;display:grid;place-items:center;background:var(--c);z-index:1}
+.ico svg{width:62%;height:62%}
+.card b{display:block;font-weight:600;font-size:1.28em;line-height:1.15;letter-spacing:-.02em}
+.card small{display:block;font-size:1em;color:var(--grey);margin-top:.35rem}
+.card .art{display:block;width:calc(100% + 2rem);margin:1.1rem -1rem -1rem}
+.row{display:flex;justify-content:space-between;gap:.6rem;padding:.6rem 0;border-top:1px solid #ececec}
+.row:first-of-type{margin-top:.8rem}
+.row span:last-child{font-weight:600;white-space:nowrap}
+.bub{display:block;background:var(--panel);border-radius:14px 14px 4px 14px;padding:.65rem .8rem;margin:.2rem 0 .6rem 12%}
+.pill{display:inline-block;margin-top:.7rem;border-radius:99px;padding:.45rem .85rem;background:var(--panel);font-weight:600}
+.pill.on{background:#000;color:#fff}
+.find{display:block;border-radius:99px;background:var(--panel);padding:.55rem .9rem;margin-bottom:.9rem}
+@keyframes rise{from{transform:translateY(5rem)}}
+@keyframes sink{from{transform:translateY(-5rem)}}
+.col:first-child{animation:rise 1.1s var(--out)}.col:last-child{animation:sink 1.1s var(--out)}
+
+/* Statement and demo */
+.word{font-size:32vw;font-weight:700;line-height:.76;letter-spacing:-.008em;margin-left:-.03em}
+@media(min-width:60rem){.word{font-size:clamp(7.8rem,13.9vw,13.7rem)}}
+.state{font-size:clamp(1.45rem,2.25vw,2.05rem);line-height:1.22;letter-spacing:-.022em;font-weight:600;max-width:27em}
+.state a{color:var(--grey);text-decoration:none;white-space:nowrap}
+.demo{margin-top:clamp(4rem,9vw,8rem);align-items:end}
+.ask{margin-bottom:1.75rem;max-width:12em}
+.picks{display:grid}
+.pick{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:1.05rem 0;line-height:1.35;color:var(--grey);transition:color 160ms ease,transform 160ms var(--out)}
+.pick b{display:block;font-weight:600;font-size:1.3rem;letter-spacing:-.018em}
+.pick[aria-pressed=true]{color:#000}
+.pick[aria-pressed=true] b::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--now,var(--green));margin-right:.5em}
+.safe{position:relative;background:var(--panel);border-radius:36px;padding:clamp(1.25rem,3vw,2.5rem);padding-top:7.5rem}
+.safe .ico{left:clamp(1.25rem,3vw,2.5rem);top:-1.6rem;width:5rem;height:5rem;border-radius:22px;background:var(--now,var(--green));transition:background-color 200ms ease}
+.slot{position:absolute;left:clamp(1.25rem,3vw,2.5rem);right:clamp(1.25rem,3vw,2.5rem);top:5rem;height:.85rem;border-radius:1rem;background:#000}
+.slipclip{position:absolute;left:34%;right:6%;bottom:50%;height:6.5rem;overflow:hidden;pointer-events:none}
+.slip{position:absolute;inset:0;background:#fff;border-radius:12px 12px 0 0;transform:translateY(100%)}
+.slip::before,.slip::after{content:"";position:absolute;left:1.25rem;height:.5rem;border-radius:1rem;background:var(--line)}
+.slip::before{top:1.5rem;width:62%}.slip::after{top:2.6rem;width:40%}
+.verdict{font-size:clamp(1.9rem,3.4vw,3rem);font-weight:600;line-height:1.04;letter-spacing:-.035em}
+.why{margin-top:.8rem;min-height:4.7em}
+.entry{background:#fff;border-radius:22px;padding:1.25rem 1.4rem;margin-top:1.5rem;min-height:8.4rem}
+.entry small{display:block;font-size:1rem;color:var(--grey)}
+.entry p{font-weight:600;font-size:1.3rem;line-height:1.25;letter-spacing:-.018em;margin-block:.3rem}
+.entry .flag{display:block;color:#000;font-weight:600}
+
+/* What a plain file does not have */
+.more{margin-top:clamp(5rem,10vw,9rem)}
+.more .state{align-self:end}
+.perks{display:grid;gap:3.6rem 1.5rem;margin-top:4.5rem}
+.perks>div{position:relative;display:flex;flex-direction:column;background:var(--panel);border-radius:36px;padding:5.4rem 1.6rem 1.6rem}
+.perks .ico{top:-1.5rem;left:1.6rem;width:5rem;height:5rem;border-radius:22px}
+.perks h3{font-size:clamp(1.9rem,2.5vw,2.4rem);letter-spacing:-.035em;line-height:1.05}
+.perks h3+p{margin:.9rem 0 1.75rem;color:#595959}
+.peek{margin-top:auto;background:#fff;border-radius:22px;padding:.5rem 1.25rem;line-height:1.35}
+.peek p{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.8rem 0;border-top:1px solid #ececec}
+.peek p:first-child{border:0}
+.peek b{font-weight:600;white-space:nowrap}
+.peek .off{color:var(--grey)}.peek s{text-decoration-thickness:.09em}
+.more .note{margin-top:3rem}
+@media(min-width:64rem){.perks{grid-template-columns:repeat(3,1fr)}.perks>div:nth-child(2){transform:translateY(3rem)}.more .note{margin-top:6rem}}
+
+/* Needs, commands, ranks, help */
+.split dl{margin:0}
+dl div{padding:1.4rem 0;border-top:1px solid var(--line)}
+dl div:first-child{border:0;padding-top:.4rem}
+dt{font-weight:600;font-size:1.5rem;line-height:1.15;letter-spacing:-.022em}
+dd{margin:.45rem 0 0;color:var(--grey);max-width:56ch}
+.calls{display:grid;gap:3rem 1.5rem;margin-top:4.5rem}
+.calls>div{position:relative;background:var(--panel);border-radius:30px;padding:5rem 1.6rem 1.8rem}
+.calls .ico{top:-1.3rem;left:1.4rem;width:4.4rem;height:4.4rem;border-radius:20px}
+.calls h3{font-size:2.3rem;letter-spacing:-.04em}
+.calls p{margin-top:.9rem}
+.calls h3+p{font-weight:600;line-height:1.35;margin-top:.5rem}
+.calls h3+p+p{color:#595959}
+.calls>div{display:flex;flex-direction:column;align-items:flex-start}
+.calls .cn{margin-top:auto;background:#fff;padding:.3em .7em;border-radius:99px}
+.calls p:has(+.cn){margin-bottom:1.4rem}
+.note{margin-top:1.5rem;color:var(--grey)}
+@media(min-width:40rem){.calls{grid-template-columns:1fr 1fr}}
+@media(min-width:72rem){.calls{grid-template-columns:repeat(4,1fr)}.calls>div:nth-child(even){transform:translateY(3rem)}.act{padding-bottom:11rem}}
+.rank .txt p{margin-top:1.5rem;max-width:46ch}
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.ladder li{background:var(--c);border-radius:22px;padding:1.15rem 1.5rem;line-height:1.35}
+.ladder b{display:block;font-size:1.6rem;font-weight:600;letter-spacing:-.028em;line-height:1.15}
+.ladder li:nth-child(2){width:92%}.ladder li:nth-child(3){width:84%}.ladder li:nth-child(4){width:76%}.ladder li:nth-child(5){width:68%}
+details{border-top:1px solid var(--line)}
+details:first-child{border:0}
+summary{cursor:pointer;font-weight:600;font-size:1.4rem;line-height:1.2;letter-spacing:-.02em;padding:1.25rem 2.5rem 1.25rem 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:.3rem;top:2rem;width:1.1rem;height:2px;background:#000;transition:transform 200ms var(--out)}
+summary::after{transform:rotate(90deg)}
+details[open] summary::after{transform:none}
+details p{padding-bottom:1.5rem;color:var(--grey)}
+
+/* Setup */
+.setup-head .state{align-self:end}
+.layout{margin-top:clamp(3.5rem,7vw,6rem)}
+.rail{display:none}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(4rem,7vw,6rem);counter-reset:s}
+.steps>li{counter-increment:s;display:grid;gap:1.1rem;min-width:0}
+.steps h3{font-size:clamp(1.9rem,3.1vw,2.75rem);letter-spacing:-.035em;line-height:1.05}
+.steps h3::before{content:counter(s);display:block;color:var(--grey);margin-bottom:.2rem}
+.cmd{background:var(--panel);border-radius:24px;min-width:0}
+.cmd pre{margin:0;padding:.5rem 1.5rem 1.5rem;overflow-x:auto;font-size:.95rem;line-height:1.7;border-radius:0 0 24px 24px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem .75rem 0 1.5rem;font-size:1rem;color:#595959}
+.copy{background:#fff;border:0;border-radius:99px;padding:.45rem 1.1rem;min-width:6.4rem;min-height:2.75rem;font-size:1rem;font-weight:600;transition:transform 160ms var(--out),background-color 160ms ease,color 160ms ease}
+.cmd pre:focus-visible{outline-offset:-3px}
+.expect{padding-left:1.9rem;position:relative}
+.expect::before{content:"";position:absolute;left:0;top:.3em;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--green)}
+@media(min-width:60rem){
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:4rem}
+  .rail{display:block;position:sticky;top:2.5rem;align-self:start}
+  .rail ol{list-style:none;margin:0;padding:0}
+  .rail a{display:block;padding:.3rem 0;color:var(--grey);text-decoration:none;font-weight:600;font-size:1.25rem;line-height:1.25;letter-spacing:-.018em}
+  .rail a[aria-current]{color:#000}
+}
+footer{padding-block:clamp(4rem,8vw,7rem) clamp(3rem,6vw,5.5rem);overflow:clip}
+footer .state{max-width:22em}
+footer .word{margin-top:clamp(4rem,9vw,8rem);font-size:min(19.4vw,18.9rem);line-height:.86}
+@media(hover:hover) and (pointer:fine){
+  .pick:hover,.rail a:hover,.go a+a:hover,.state a:hover{color:#000}
+  .copy:hover{background:#000;color:#fff}
+  .top nav a:hover{text-decoration:underline}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#setup">Skip to setup</a>
+<header class="hero"><div class="wrap">
+  <div class="intro">
+    <div class="top"><svg class="mark" viewBox="0 0 96 64" aria-hidden="true"><path d="M30 6a26 26 0 100 52 26 26 0 000-52zm0 11a15 15 0 110 30 15 15 0 010-30z"/><circle cx="66" cy="32" r="31" fill="#fff"/><circle cx="66" cy="32" r="26"/></svg><nav aria-label="Page"><a href="#commands">Commands</a><a href="#setup">Setup</a><a class="wide" href="demo/">Demo</a><a href="@@REPO@@">GitHub</a></nav></div>
+    <h1>Second Thoughts.</h1>
+    <p class="claim">Your AI has a second brain.<br>Mine has second thoughts.</p>
+    <p class="lead">A shared memory that checks before it remembers.</p>
+    <div class="go"><a class="cta" href="@@REPO@@">Get it on GitHub</a><a href="demo/">Try the web view</a></div>
+  </div>
+  <div class="wall" aria-hidden="true">
+    <div class="col">
+      <div class="card"><span class="ico" style="--c:var(--orange)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Your flight leaves at 9:40.</b><small>Checked against the ticket</small><svg class="art" viewBox="0 0 240 150" aria-hidden="true"><path fill="#e2e2e2" d="M0 84h240v66H0z"/><path fill="#fff" d="M66 18h108v74H66z"/><path fill="#000" d="M82 34h58v9H82zM82 52h38v9H82z"/><rect x="44" y="84" width="152" height="14" rx="7"/><circle cx="26" cy="46" r="15" fill="#cfcfcf"/><path fill="#000" d="M196 30h26v26h-26z" transform="rotate(18 209 43)"/><path fill="#a8a8a8" d="M0 150a46 46 0 0192 0z"/><path fill="#111" d="M170 150l35-40 35 40z"/></svg></div></div>
+      <div class="card"><span class="ico" style="--c:var(--violet)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5M4 20h16"/></svg></span><div><b>Inbox</b><p class="row"><span>Flight at 9:40</span><span>Saved</span></p><p class="row"><span>Maybe at 11:00</span><span>Disputed</span></p><p class="row"><span>Wi-Fi password</span><span>Rejected</span></p></div></div>
+      <div class="card"><span class="ico" style="--c:var(--green)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span><div><span class="find">Which seat should I book?</span><b>Always a window seat.</b><small>You decided this</small></div></div>
+    </div>
+    <div class="col">
+      <div class="card"><span class="ico" style="--c:#000"><svg viewBox="0 0 96 64" fill="#fff"><path d="M30 6a26 26 0 100 52 26 26 0 000-52zm0 11a15 15 0 110 30 15 15 0 010-30z"/><circle cx="66" cy="32" r="31" fill="#000"/><circle cx="66" cy="32" r="26"/></svg></span><div><span class="bub">Remember that I always want a window seat.</span>Got it. Your other agents will know it in about a minute.</div></div>
+      <div class="card"><span class="ico" style="--c:var(--red)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-7L6 5M12 13l6-8"/></svg></span><div><b>Two agents disagree</b><p class="row"><span>9:40</span><span>From the ticket</span></p><p class="row"><span>11:00</span><span>A guess</span></p><span class="pill on">Keep 9:40</span> <span class="pill">Replace</span></div></div>
+      <div class="card"><span class="ico" style="--c:var(--blue)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><div><b>Private things stay locked</b><small>Agents need your permission to read them.</small><svg class="art" viewBox="0 0 240 130" aria-hidden="true"><path fill="#111" d="M0 0h240v130H0z"/><circle cx="120" cy="65" r="45" fill="#fff"/><circle cx="120" cy="65" r="31" fill="#cfcfcf"/><path d="M115 26h10v78h-10z"/><path d="M81 60h78v10H81z"/><circle cx="120" cy="65" r="11"/><path fill="#6f6f6f" d="M0 130V88a42 42 0 0142 42z"/><path fill="#000" d="M240 0v42a42 42 0 01-42-42z"/></svg></div></div>
+      <div class="card"><span class="ico" style="--c:var(--sun)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 20v-6M12 20V4M19 20v-9"/></svg></span><div><b>Summer trip</b><small>Next step: book the hotel.</small></div></div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section id="how"><div class="wrap">
+  <div class="split"><h2 class="huge">It thinks twice, so you don’t have to.</h2>
+    <p class="state">One memory for all your AI agents, on a computer you own. Tell one of them something once, and the others know it too. Each new fact is checked before it is saved. <a href="#ranks">See who wins</a></p></div>
+  <div class="more" id="more">
+    <div class="split"><h2>More than a text file</h2>
+      <p class="state">You could keep your notes in a file. But a file shows everything to everyone who opens it, and it does not tell your other devices.</p></div>
+    <div class="perks">
+      <div><span class="ico" style="--c:#000" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><h3>Private stays private</h3><p>Lock what is nobody’s business. Agents without your permission cannot find it or open it.</p>
+        <div class="peek"><p><span>Trip to Lisbon</span><b>Open</b></p><p><span>Recipes</span><b>Open</b></p><p class="off"><span>Diary</span><b>Locked</b></p></div></div>
+      <div><span class="ico" style="--c:#000" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="10" rx="1.5"/><path d="M2 19h11"/><rect x="16" y="10" width="6" height="10" rx="1.5" fill="#000"/></svg></span><h3>One memory, all your devices</h3><p>Tell the agent on your laptop. About a minute later, the ones on your other devices know it too.</p>
+        <div class="peek"><p><span>Laptop</span><b>“I like window seats.”</b></p><p><span>Home computer</span><b>Knows it</b></p><p><span>Work computer</span><b>Knows it</b></p></div></div>
+      <div><span class="ico" style="--c:#000" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a5.5 5.5 0 010 11H8"/></svg></span><h3>Take back one thing</h3><p>Every change is saved on its own. Undo a single one, and the rest stays as it is. If something newer sits in the same spot, undo that first.</p>
+        <div class="peek"><p><span>Hotel booked</span><b>Saved</b></p><p class="off"><s>Flight moved to 11:00</s><b>Undone</b></p><p><span>Museum on Friday</span><b>Saved</b></p></div></div>
+    </div>
+    <p class="note">Only a handful of notes and one device? Then a text file is all you need.</p>
+  </div>
+  <div class="split demo">
+    <div><h2 class="ask" id="ask">Tell it something and see what happens</h2>
+      <div class="picks" role="group" aria-labelledby="ask">
+        <button class="pick" aria-pressed="true"><b>“The flight leaves at 9:40.”</b><span>Read from the ticket</span></button>
+        <button class="pick" aria-pressed="false"><b>“The flight is probably at 11:00.”</b><span>Just a guess</span></button>
+        <button class="pick" aria-pressed="false"><b>“You want an aisle seat now.”</b><span>Picked up from a website</span></button>
+        <button class="pick" aria-pressed="false"><b>“The Wi-Fi password is sunshine1.”</b><span>Contains a password</span></button>
+      </div></div>
+    <div class="safe" id="safe">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path id="g" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div class="slot" aria-hidden="true"><div class="slipclip"><div class="slip"></div></div></div>
+      <div aria-live="polite">
+        <p class="verdict" id="v">Saved</p>
+        <p class="why" id="w">The old entry was only a guess. This one comes with proof, so it takes its place.</p>
+        <div class="entry"><small>What your agents read now</small><p id="e">The flight leaves at 9:40.</p><small id="m">Checked against the ticket</small></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="rank" id="ranks"><div class="wrap split">
+  <div class="txt"><h2>Who wins when two agents disagree</h2>
+    <p>Every entry has a rank. A guess can never replace something that was checked, and no agent can replace your own decisions. Before anything is overwritten, a second check asks whether the report really says so and whether anything would get lost.</p>
+    <p>If it stays unclear, the old entry remains and is marked as disputed. You settle it in the web view, and every change can be undone.</p></div>
+  <ol class="ladder">
+    <li style="--c:#000;color:#fff"><b>Your decision</b>Only you can change it</li>
+    <li style="--c:#444;color:#fff"><b>Checked</b>Comes with proof, like a file or a test result</li>
+    <li style="--c:#8f8f8f"><b>You said so</b>A fact from memory, without proof</li>
+    <li style="--c:#c9c9c9"><b>From the web</b>Comes with a link</li>
+    <li style="--c:var(--panel)"><b>Guessed</b>No proof at all</li>
+  </ol>
+</div></section>
+
+<section class="act" id="commands"><div class="wrap">
+  <h2>What your agents can do</h2>
+  <p class="note">Agents use these four commands on their own.</p>
+  <div class="calls">
+    <div><span class="ico" style="--c:var(--blue)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-6M12 20V4M19 20v-9"/></svg></span><h3>Status</h3><p>Where does this project stand?</p><p>One page with what a project is about, what is done and what comes next. Without a name it lists all projects.</p><code class="cn">status(project)</code></div>
+    <div><span class="ico" style="--c:var(--green)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span><h3>Search</h3><p>Do we know anything about this?</p><p>At most five results, found by words and by meaning.</p><code class="cn">search(query, area)</code></div>
+    <div><span class="ico" style="--c:var(--violet)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h8"/></svg></span><h3>Read</h3><p>Show me this entry.</p><p>One entry, or one section of a longer document.</p><code class="cn">read(id, section)</code></div>
+    <div><span class="ico" style="--c:var(--orange)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5M4 20h16"/></svg></span><h3>Report</h3><p>I learned something new.</p><p>Lands in the inbox and is usually sorted within a minute. There is no command for writing directly.</p><code class="cn">report(text, proof, …)</code></div>
+  </div>
+</div></section>
+
+<section><div class="wrap split"><h2>What you need</h2>
+  <dl>
+    <div><dt>A machine that stays on</dt><dd>An old laptop, a mini PC or a home server with Linux. Second Thoughts uses about 1 GB of memory, plus 615 MB of disk for the search model.</dd></div>
+    <div><dt>Python 3.12 and Git</dt><dd>The server is written in Python and needs version 3.12 or newer. On Debian or Ubuntu, also install the package <code>python3-venv</code>. Git keeps every version of every entry.</dd></div>
+    <div><dt>A private network</dt><dd>A free tool like Tailscale connects your devices, without opening anything on your router.</dd></div>
+    <div><dt>Access to a small model</dt><dd>It reads every report and sorts it. Second Thoughts uses Claude Haiku through Claude Code. In tests, 1,000 reports came to about $1 at API prices.</dd></div>
+  </dl>
+</div></section>
+
+<section class="setup" id="setup"><div class="wrap">
+  <div class="split setup-head"><h2>Set it up</h2><p class="state">Steps 1 to 4 happen on the machine that stays on. Repeat steps 5 and 6 on every device where you use an agent. Replace the words in capitals with your own.</p></div>
+  <div class="layout">
+    <nav class="rail" aria-label="Setup steps"><ol>
+      <li><a href="#s1">Get the code</a></li>
+      <li><a href="#s2">Name the owner</a></li>
+      <li><a href="#s3">Create a key per agent</a></li>
+      <li><a href="#s4">Keep it running</a></li>
+      <li><a href="#s5">Connect an agent</a></li>
+      <li><a href="#s6">Tell it the rules</a></li>
+      <li><a href="#s7">Send a first report</a></li>
+      <li><a href="#s8">Open the web view</a></li>
+      <li><a href="#s9">Turn on backups</a></li>
+    </ol></nav>
+    <ol class="steps">
+      <li id="s1"><h3>Get the code</h3><p>Download the project, install it into its own environment and run the tests.</p>
+        <div class="cmd"><div class="bar"><span>On the server</span><button class="copy">Copy</button></div><pre tabindex="0"><code>git clone @@REPO@@ ~/second-thoughts
+cd ~/second-thoughts
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pytest -q</code></pre></div>
+        <p class="expect"><b>You should see</b> every test pass. If one fails, fix that before you store anything.</p></li>
+      <li id="s2"><h3>Name the owner</h3><p>The owner is you. Your decisions and preferences always win over what an agent says. First create the settings file and an empty folder for your memory.</p>
+        <div class="cmd"><div class="bar"><span>On the server</span><button class="copy">Copy</button></div><pre tabindex="0"><code>cp second-thoughts.env.example second-thoughts.env
+mkdir -p -m 700 ~/second-thoughts-data
+git init -q -b main ~/second-thoughts-data
+git -C ~/second-thoughts-data config user.name second-thoughts
+git -C ~/second-thoughts-data config user.email second-thoughts@localhost</code></pre></div>
+        <p>Then open <code>second-thoughts.env</code> and set your name and your private areas. Choose any names you like. Two areas are always locked: <code>health</code> and <code>personal</code>.</p>
+        <div class="cmd"><div class="bar"><span>second-thoughts.env</span><button class="copy">Copy</button></div><pre tabindex="0"><code>SECOND_THOUGHTS_OWNER=Alex
+SECOND_THOUGHTS_LOCKED=finances: accounts and taxes; diary: private notes</code></pre></div>
+        <p>To reach the server from other devices, set <code>SECOND_THOUGHTS_ADDRESS</code> to its address in your private network. If you want to use a name instead of the number, add it to <code>SECOND_THOUGHTS_HOSTNAMES</code>. The file explains every setting.</p></li>
+      <li id="s3"><h3>Create a key per agent</h3><p>Give each device or agent its own key. The key decides what it may read, how many reports it may send per day, and whether its reports count as coming from the web.</p>
+        <div class="cmd"><div class="bar"><span>On the server</span><button class="copy">Copy</button></div><pre tabindex="0"><code>.venv/bin/python -m second_thoughts.keys add laptop --full --owner
+.venv/bin/python -m second_thoughts.keys add agent
+.venv/bin/python -m second_thoughts.keys add research --web
+.venv/bin/python -m second_thoughts.keys list</code></pre></div>
+        <p>Each key is shown only once, so save it right away. <code style="white-space:nowrap">--full</code> may read private areas, <code style="white-space:nowrap">--owner</code> is for the agent you talk to yourself, and <code style="white-space:nowrap">--web</code> is for agents that browse. What they report can never overrule your decisions or a checked fact.</p></li>
+      <li id="s4"><h3>Keep it running</h3><p>Install the included service, so it starts again by itself after a restart.</p>
+        <div class="cmd"><div class="bar"><span>On the server</span><button class="copy">Copy</button></div><pre tabindex="0"><code>mkdir -p ~/.config/systemd/user
+cp deploy/second-thoughts.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now second-thoughts
+loginctl enable-linger "$USER"
+systemctl --user status second-thoughts</code></pre></div>
+        <p class="expect"><b>You should see</b> “active (running)”. The first start downloads the search model (about 615 MB), and the server only answers once that is done. Keep port 8710 inside your private network and never forward it on your router.</p></li>
+      <li id="s5"><h3>Connect an agent</h3><p>This example is for Claude Code. Any agent that supports MCP over HTTP can use the same address and key.</p>
+        <div class="cmd"><div class="bar"><span>On your laptop</span><button class="copy">Copy</button></div><pre tabindex="0"><code>claude mcp add --scope user --transport http second-thoughts \
+  http://YOUR-SERVER:8710/mcp \
+  --header "Authorization: Bearer YOUR-KEY"
+claude mcp list</code></pre></div>
+        <p class="expect"><b>You should see</b> “second-thoughts” listed as connected.</p></li>
+      <li id="s6"><h3>Tell it the rules</h3><p>Agents only use the memory if you tell them when. Add this to your <code>CLAUDE.md</code>, or to whatever file your agent reads at the start.</p>
+        <div class="cmd"><div class="bar"><span>CLAUDE.md</span><button class="copy">Copy</button></div><pre tabindex="0"><code>## Second Thoughts
+- Start: when I name a project, call status(project) first.
+- Before asking me about earlier decisions, call search.
+- End: report what is new with report, one thing at a time.
+- Always attach proof: a command with its result, a file or a link.
+- Quote me only with words I really said.
+- Never report passwords or keys.</code></pre></div></li>
+      <li id="s7"><h3>Send a first report</h3><p>Open your agent and type the first line. Wait a minute, open a new session and type the second one.</p>
+        <div class="cmd"><div class="bar"><span>In your agent</span><button class="copy">Copy</button></div><pre tabindex="0"><code>Put this in Second Thoughts: I prefer short answers.
+What does Second Thoughts say about how I like my answers?</code></pre></div>
+        <p class="expect"><b>You should see</b> your preference come back, even though the new session never heard it from you.</p></li>
+      <li id="s8"><h3>Open the web view</h3><p>It shows what came in, what is stored, what your agents really use and what is disputed. <a href="demo/">Try it with made-up data.</a> Each browser needs a code once, and it expires after 10 minutes.</p>
+        <div class="cmd"><div class="bar"><span>On the server</span><button class="copy">Copy</button></div><pre tabindex="0"><code>.venv/bin/python -m second_thoughts.web code</code></pre></div>
+        <p>Then open <code>http://YOUR-SERVER:8710/</code> and enter the code.</p></li>
+      <li id="s9"><h3>Turn on backups</h3><p>Create an empty private repository for your memory, separate from the code. Second Thoughts sends a copy there every hour and leaves the keys out. The repository must stay private, because your locked areas are stored in it as plain text.</p>
+        <div class="cmd"><div class="bar"><span>On the server</span><button class="copy">Copy</button></div><pre tabindex="0"><code>git -C ~/second-thoughts-data remote add origin YOUR-PRIVATE-REPO
+echo 'SECOND_THOUGHTS_BACKUP=~/.local/share/second-thoughts/last-backup' &gt;&gt; second-thoughts.env
+.venv/bin/python -m second_thoughts.backup
+cp deploy/second-thoughts-backup.* ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now second-thoughts-backup.timer
+systemctl --user restart second-thoughts</code></pre></div>
+        <p>To restore, move any existing <code>~/second-thoughts-data</code> aside and run this:</p>
+        <div class="cmd"><div class="bar"><span>On the server</span><button class="copy">Copy</button></div><pre tabindex="0"><code>systemctl --user stop second-thoughts
+git clone YOUR-PRIVATE-REPO ~/second-thoughts-data
+chmod 700 ~/second-thoughts-data
+git -C ~/second-thoughts-data config user.name second-thoughts
+git -C ~/second-thoughts-data config user.email second-thoughts@localhost
+systemctl --user start second-thoughts</code></pre></div>
+        <p class="expect"><b>Try restoring once</b> before you rely on it, and check that your entries are there.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section><div class="wrap split"><h2>If something does not work</h2>
+  <div class="faq">
+    <details><summary>The agent cannot reach the server</summary><p>Check that both devices are online in your private network, then run <code>systemctl --user status second-thoughts</code> on the server. Opening <code>http://YOUR-SERVER:8710/</code> in a browser should show the web view.</p></details>
+    <details><summary>The server answers with 401</summary><p>The key is missing or wrong. Check the header you used in step 5, or create a new key in step 3.</p></details>
+    <details><summary>My report never shows up</summary><p>Look at the inbox in the web view. If your model limit is used up, reports wait there and are sorted later. Short-lived details are discarded on purpose, so put open tasks into the project status instead.</p></details>
+    <details><summary>An entry is wrong</summary><p>Tell your agent that it no longer applies, or settle it in the web view if it is disputed. If you simply do not need it any more, set it aside there. Older versions stay in Git.</p></details>
+    <details><summary>Does anything leave my machine?</summary><p>Search runs locally. Sorting sends the report and similar entries to the model, and now and then documents, to find passages that are out of date. Those can include private ones. You can turn the sorter off in the settings. Backups go to the private repository you set up in step 9.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="split"><p class="state">Read it, run it, change it. <a href="@@REPO@@">View code on GitHub</a></p>
+  <p>The idea came from <a href="https://www.instagram.com/reel/Dhbmp9bhH1Q/">a reel by jabirbuilds</a> about one knowledge base that several AIs read. Built with Claude.</p></div>
+  <div class="word" aria-hidden="true">Second<br>Thoughts.</div>
+</div></footer>
+<div class="sr" role="status" id="live"></div>
+<script>
+const R=[
+ ["Saved","The old entry was only a guess. This one comes with proof, so it takes its place.","The flight leaves at 9:40.","Checked against the ticket"],
+ ["Marked as disputed","A guess cannot replace something that was checked. The old entry stays, and your agents see that there is a doubt.","The flight leaves at 9:40.","Checked against the ticket","Disputed: another report says 11:00"],
+ ["Your decision stays","You said you like window seats. No website can change that, whatever it claims.","Seat: always by the window.","You decided this"],
+ ["Rejected at the door","Passwords do not belong in a shared memory, so they are turned away. Nothing is stored.","Nothing new","No entry was created"]];
+const $=i=>document.getElementById(i),picks=[...document.querySelectorAll('.pick')],slip=document.querySelector('.slip');
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const G=[['var(--green)','M5 12.5l4.5 4.5L19 7.5'],['var(--sun)','M12 20v-7L6 5M12 13l6-8'],['var(--orange)','M5 11h14v9H5zM8 11V8a4 4 0 018 0v3'],['var(--red)','M6 6l12 12M18 6L6 18']];
+function show(i){
+  document.querySelector('.demo').style.setProperty('--now',G[i][0]);$('g').setAttribute('d',G[i][1]);
+  const r=R[i];$('v').textContent=r[0];$('w').textContent=r[1];$('e').textContent=r[2];$('m').textContent=r[3];
+  if(r[4]){const s=document.createElement('span');s.className='flag';s.textContent=r[4];$('m').append(s)}
+}
+let run=0;
+picks.forEach((b,i)=>b.addEventListener('click',()=>{
+  picks.forEach(p=>p.setAttribute('aria-pressed',p===b));
+  const id=++run;
+  if(calm.matches||!slip.animate)return show(i);
+  slip.getAnimations().forEach(a=>a.cancel());
+  // The rejected slip comes back out of the slot, all others go in.
+  const f=i===3
+    ?[{transform:'translateY(0)'},{transform:'translateY(55%)',offset:.5},{transform:'translateY(0)',opacity:1,offset:.85},{transform:'translateY(0)',opacity:0}]
+    :[{transform:'translateY(0)'},{transform:'translateY(100%)'}];
+  slip.animate(f,{duration:i===3?620:460,easing:'cubic-bezier(.77,0,.175,1)'}).onfinish=()=>{if(id===run)show(i)};
+}));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const c=b.closest('.cmd').querySelector('code');let ok=true;
+  try{await navigator.clipboard.writeText(c.textContent)}catch{ok=false;getSelection().selectAllChildren(c)}
+  b.textContent=ok?'Copied':'Selected';
+  $('live').textContent=ok?'Copied':'Text selected. Press Ctrl C to copy.';
+  setTimeout(()=>b.textContent='Copy',1600);
+}));
+const links=[...document.querySelectorAll('.rail a')];
+if('IntersectionObserver' in window){
+  const o=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting)links.forEach(a=>a.getAttribute('href')==='#'+e.target.id?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current'));
+  }),{rootMargin:'-20% 0px -65% 0px'});
+  document.querySelectorAll('.steps>li').forEach(l=>o.observe(l));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# User service. Assumes the code is in ~/second-thoughts, otherwise change the two paths below.
+[Unit]
+Description=Second Thoughts, shared memory for AI agents (MCP)
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/second-thoughts
+# Settings come from second-thoughts.env in the working directory
+Environment=SECOND_THOUGHTS_SERVICE=second-thoughts
+# The sorter calls the claude command, so its folder has to be listed here
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/second-thoughts/.venv/bin/python -W ignore -m second_thoughts.server
+# After booting, a VPN address may not be ready yet. The next attempt will work.
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

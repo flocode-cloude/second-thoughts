@@ -1,0 +1,16 @@
+# kind | question | area | pattern found in the right passage (regular expression)
+# Belongs to the example memory, everything is made up. Odd numbers are for tuning, even ones for the final check.
+question | How much memory does the little computer at home have? | homeserver | 8 GB
+question | What does the garden app cost? | gardenplanner | 9 euros
+question | When does the garden app start to pay off? | gardenplanner | 50 sales
+question | Why does the garden app start with vegetables? | gardenplanner | sowing times
+question | Where is the thermometer connected? | weatherstation | pin 7|Data \| 7
+question | How often is the weather recorded? | weatherstation | ten minutes
+question | Which paper format will the recipe collection get? | cookbook | landscape
+question | When does the backup run? | homeserver | 3 am
+question | How long does it take until compost is done? | knowledge | nine months
+question | What should agents ask permission for? | preferences | before placing orders
+report | The music server has moved to a different port. | homeserver | port 4533
+report | The app for garden beds will be blue instead of green. | gardenplanner | dark green
+report | The wind wheel has arrived. | weatherstation | wind wheel
+report | The cookbook now has fifty dishes. | cookbook | 42 recipes

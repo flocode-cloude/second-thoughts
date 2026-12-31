@@ -1,0 +1,39 @@
+# Your settings, keys and secrets
+second-thoughts.env
+.env
+.env.*
+*.key
+*.pem
+keys*.json
+browsers.json
+
+# Memory contents and everything derived from them
+/second-thoughts-data/
+/inbox/
+/data/
+*.db
+*.db-*
+*.sqlite*
+titles.json
+consistency.json
+usage.json
+last-backup
+
+# Logs and exports
+*.log
+*.jsonl
+notes*.json
+
+# Search model, downloaded on first start
+/models/
+
+# Python and editors
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.claude/
+.idea/
+.vscode/
+.DS_Store

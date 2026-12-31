@@ -1,0 +1,5 @@
+# Second control part: reports that contradict an old passage. Measure only once, do not tune with it.
+report | Schools will pay 5 euros for the garden app from now on. | gardenplanner | school gardens it stays free
+report | The laptop was upgraded to 32 GB. | devices | laptop has 16 GB
+report | The case was on sale for 10 euros. | weatherstation | costs 14 euros
+report | The little computer now runs Ubuntu. | homeserver | Debian 13

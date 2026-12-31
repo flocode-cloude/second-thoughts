@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up Second Thoughts to a private git repository
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/second-thoughts
+ExecStart=%h/second-thoughts/.venv/bin/python -m second_thoughts.backup
+UMask=0077
